@@ -1,7 +1,7 @@
 from fnmatch import fnmatchcase
 import pandas as pd
 
-from phase1_data import load_dir, resolve_tag
+from src.phase1_data import load_dir, resolve_tag
 
 TIERS = ('early', 'mid', 'late', 'end-game')
 

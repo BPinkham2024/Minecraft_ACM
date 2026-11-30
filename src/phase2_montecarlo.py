@@ -5,7 +5,7 @@ from sys import prefix
 import numpy as np 
 import pandas as pd
 
-from phase1_data import resolve_tag
+from src.phase1_data import resolve_tag
 
 # Block-state values assumed for `block_state_property` conditions (mature crops, single block).
 STATES = {'half': 'lower', 'part': 'head', 'type': 'bottom', 'candles': '1', 'pickles': '1',
