@@ -100,7 +100,7 @@ def proof_steps(route, visited_steps):
 def derive_progression(items, recipes, sources, policy, raw_dir):
     tag_files = load_dir(raw_dir / 'tags/blocks')
     block_tags = {tag_name: resolve_tag('minecraft:' + tag_name, tag_files)
-                    for tag_name in ('mineable/pickage', 'needs_stone_tool', 'needs_iron_tool', 'needs_diamond_tool')
+                    for tag_name in ('mineable/pickaxe', 'needs_stone_tool', 'needs_iron_tool', 'needs_diamond_tool')
                     if 'minecraft:' + tag_name in tag_files}
     candidates = [] # (item, route id, kind, ingredient slots, gates)
     for row in sources. sort_values(['source', 'item']).to_dict('records'):
