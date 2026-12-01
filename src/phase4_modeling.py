@@ -49,7 +49,7 @@ def classification(modeled_items, seed):
         metrics[name] = {'accurace': accuracy_score(actual_tiers, predicted_tiers),
                             'macro_f1': f1_score(actual_tiers, predicted_tiers, labels=TIERS, average='macro', zero_division=0),
                             'confusion_matrix': confusion_matrix(actual_tiers, predicted_tiers, labels=TIERS).tolist()}
-        return metrics | {'train_items': len(train_rows), 'test_items': len(test_rows), 'tiers': TIERS}
+    return metrics | {'train_items': len(train_rows), 'test_items': len(test_rows), 'tiers': TIERS}
 
 
 def clustering(table, modeled_items, seed):
