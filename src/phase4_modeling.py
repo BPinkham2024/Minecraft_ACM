@@ -5,9 +5,8 @@ from sklearn.ensemble import RandomForestClassifier, RandomForestRegressor
 from sklearn.linear_model import LinearRegression
 import numpy as np
 from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import LabelEncoder, StandardScaler
-from sklearn.metrics import (accuracy_score, confusion_matrix, f1_score, mean_absolute_error,
-                             mean_squared_error, r2_score, silhouette_score)
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import (accuracy_score, confusion_matrix, r2_score)
 from sklearn.cluster import KMeans
 from sklearn.decomposition import PCA
 
@@ -28,9 +27,7 @@ def regression(modeled_items, seed):
         model = make_pipeline(StandardScaler(), model).fit(modeled_items.loc[train_rows, STRUCTURAL], log_cost[train_rows])
         predicted_cost = np.maximum(0, np.expm1(model.predict(modeled_items.loc[test_rows, STRUCTURAL])))
         actual_cost = modeled_items.loc[test_rows, 'expected_cost']
-        metrics[name] = {'mae_actions': mean_absolute_error(actual_cost, predicted_cost),
-                            'rsme_actions': np.sqrt(mean_squared_error(actual_cost, predicted_cost)),
-                            'r2_actions': r2_score(actual_cost, predicted_cost)}
+        metrics[name] = {'r2_actions': r2_score(actual_cost, predicted_cost)}
     return metrics | {'train_items': len(train_rows), 'test_items': len((test_rows)), 'features': STRUCTURAL}
 
 
@@ -47,7 +44,6 @@ def classification(modeled_items, seed):
         model = make_pipeline(StandardScaler(), model).fit(modeled_items.loc[train_rows, ACQUISITION], modeled_items.loc[train_rows, 'tier'])
         predicted_tiers, actual_tiers = model.predict(modeled_items.loc[test_rows, ACQUISITION]), modeled_items.loc[test_rows, 'tier']
         metrics[name] = {'accurace': accuracy_score(actual_tiers, predicted_tiers),
-                            'macro_f1': f1_score(actual_tiers, predicted_tiers, labels=TIERS, average='macro', zero_division=0),
                             'confusion_matrix': confusion_matrix(actual_tiers, predicted_tiers, labels=TIERS).tolist()}
     return metrics | {'train_items': len(train_rows), 'test_items': len(test_rows), 'tiers': TIERS}
 
@@ -61,8 +57,7 @@ def clustering(table, modeled_items, seed):
     pca = PCA(n_components=2)
     table.loc[modeled_items.index, ['pca_x', 'pca_y']] = pca.fit_transform(scaled)
     table.loc[modeled_items.index, 'cluster'] = cluster_labels
-    return {'k': cluster_count, 'pca_explained_variance_ratio': pca.explained_variance_ratio_.tolist(),
-            'silhouette': silhouette_score(scaled, cluster_labels, sample_size=min(2000, len(scaled)), random_state=seed)}
+    return {'k': cluster_count, 'pca_explained_variance_ratio': pca.explained_variance_ratio_.tolist()}
 
 
 def analyze(table, seed):
